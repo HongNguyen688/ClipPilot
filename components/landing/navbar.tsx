@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { Play } from "lucide-react";
 import { motion } from "framer-motion";
+import { useAuth, UserButton } from "@clerk/nextjs";
 
 export function Navbar() {
+  const { isSignedIn } = useAuth();
+
   return (
     <motion.header
       initial={{ y: -20, opacity: 0 }}
@@ -26,15 +29,26 @@ export function Navbar() {
       </nav>
 
       <div className="flex items-center gap-4">
-        <Link href="/login" className="text-sm font-medium hover:text-foreground transition-colors hidden sm:block">
-          Log in
-        </Link>
-        <Link
-          href="/signup"
-          className="relative inline-flex h-9 items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
-        >
-          Get Started
-        </Link>
+        {!isSignedIn ? (
+          <>
+            <Link href="/sign-in" className="text-sm font-medium hover:text-foreground transition-colors hidden sm:block">
+              Log in
+            </Link>
+            <Link
+              href="/sign-up"
+              className="relative inline-flex h-9 items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
+            >
+              Get Started
+            </Link>
+          </>
+        ) : (
+          <>
+            <Link href="/dashboard" className="text-sm font-medium hover:text-foreground transition-colors hidden sm:block mr-2">
+              Dashboard
+            </Link>
+            <UserButton />
+          </>
+        )}
       </div>
     </motion.header>
   );
