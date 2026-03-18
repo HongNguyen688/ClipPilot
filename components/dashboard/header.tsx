@@ -7,8 +7,8 @@ import Link from "next/link";
 export function Header() {
   return (
     <header className="dashboard-header">
-      {/* Left: Logo + App Name (visible on mobile when sidebar is hidden) */}
-      <div className="dashboard-header-brand">
+      {/* Left: Logo + App Name (visible on mobile, hidden on desktop since sidebar has it) */}
+      <div className="dashboard-header-brand dashboard-header-brand--desktop-hidden">
         <Link href="/dashboard" className="dashboard-header-brand-link">
           <Image
             src="/logo.png"

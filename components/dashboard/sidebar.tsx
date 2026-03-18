@@ -64,9 +64,9 @@ export function Sidebar() {
 
       {/* Create New Series Button */}
       <div className="sidebar-create-section">
-        <Link href="/dashboard/series/new" className="sidebar-create-btn">
+        <Link href="/dashboard/create" className="sidebar-create-btn">
           <Plus className="sidebar-create-icon" />
-          <span>+ Create New Series</span>
+          <span>Create New Series</span>
         </Link>
       </div>
 
