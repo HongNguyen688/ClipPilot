@@ -46,7 +46,7 @@ export function HeroSection() {
         className="relative z-10 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
       >
         <Link
-          href="/signup"
+          href="/sign-up"
           className="flex items-center gap-2 h-12 rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 hover:scale-105 active:scale-95 w-full sm:w-auto justify-center"
         >
           Start Generating for Free
