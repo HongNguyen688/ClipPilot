@@ -97,7 +97,11 @@ export function BgMusicStep({ data, onUpdate, onValidation }: BgMusicStepProps) 
                       {isPlaying ? "Stop" : "Preview"}
                     </button>
                     
-                    <div className={`bg-music-checkbox ${isSelected ? "bg-music-checkbox--selected" : ""}`}>
+                    <div 
+                      className={`bg-music-checkbox ${isSelected ? "bg-music-checkbox--selected" : ""}`}
+                      onClick={() => toggleSelect(track.id)}
+                      style={{ cursor: 'pointer' }}
+                    >
                       {isSelected && <Check className="check-icon" />}
                     </div>
                   </div>
@@ -280,7 +284,7 @@ export function BgMusicStep({ data, onUpdate, onValidation }: BgMusicStepProps) 
           width: 1.5rem;
           height: 1.5rem;
           border-radius: 6px;
-          border: 2px solid #e2e8f0;
+          border: 2px solid #cbd5e1;
           display: flex;
           align-items: center;
           justify-content: center;

@@ -136,7 +136,7 @@ export function SeriesDetailsStep({ data, onUpdate, onValidation }: SeriesDetail
             Publish Time
           </label>
           <input
-            type="time"
+            type="datetime-local"
             className="form-input"
             value={data.publishTime}
             onChange={(e) => handleChange("publishTime", e.target.value)}

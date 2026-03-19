@@ -34,6 +34,30 @@ const VIDEO_STYLES = [
     name: "Minimalist",
     image: "/video-style/minimalist.png",
     description: "Clean lines and neutral colors for a modern, sophisticated style."
+  },
+  {
+    id: "anime",
+    name: "Anime",
+    image: "/video-style/anime.png",
+    description: "Vibrant hand-drawn aesthetic inspired by legendary Japanese animation."
+  },
+  {
+    id: "3d-render",
+    name: "3D Render",
+    image: "/video-style/3d-render.png",
+    description: "Highly detailed CGI style with soft lighting and polished textures."
+  },
+  {
+    id: "cyberpunk",
+    name: "Cyberpunk",
+    image: "/video-style/cyberpunk.png",
+    description: "Futuristic neon-soaked visuals with high contrast and tech vibes."
+  },
+  {
+    id: "vintage",
+    name: "Vintage",
+    image: "/video-style/vintage.png",
+    description: "Classic 35mm film look with nostalgic grain and warm color tones."
   }
 ];
 

@@ -1,12 +1,54 @@
-import { PlayCircle, Clock, CheckCircle2, AlertCircle, BookOpen, CreditCard, Zap, GraduationCap } from "lucide-react";
+"use client";
+
+import { useEffect, useState } from "react";
+import { 
+  PlayCircle, 
+  Clock, 
+  CheckCircle2, 
+  AlertCircle, 
+  BookOpen, 
+  CreditCard, 
+  Zap, 
+  GraduationCap,
+  Plus,
+  Loader2,
+  RefreshCw,
+  Video
+} from "lucide-react";
 import Link from "next/link";
+import { SeriesCard } from "@/components/dashboard/series-card";
+import { toast } from "sonner";
 
 export default function Dashboard() {
+  const [series, setSeries] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  const fetchSeries = async () => {
+    setIsLoading(true);
+    try {
+      const response = await fetch("/api/series");
+      if (!response.ok) throw new Error("Failed to fetch series");
+      const data = await response.json();
+      setSeries(data);
+    } catch (error) {
+      console.error("Error fetching series:", error);
+      toast.error("Failed to load your series");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchSeries();
+  }, []);
+
   return (
     <div className="flex flex-col gap-8 pb-10">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">Dashboard</h1>
-        <p className="text-slate-500 mt-2">Manage your AI-generated short video series.</p>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900">Dashboard</h1>
+          <p className="text-slate-500 mt-2">Manage your AI-generated short video series.</p>
+        </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -61,63 +103,79 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Videos Section */}
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-        <div className="border-b border-slate-200 px-6 py-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-slate-900">Recent Videos</h2>
-          <Link href="/dashboard/series" className="text-sm font-medium text-indigo-600 hover:text-indigo-700">View All</Link>
+      {/* Series Grid Section */}
+      <div className="flex flex-col gap-6">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <h2 className="text-xl font-bold text-slate-900">Your Series</h2>
+            {isLoading && <Loader2 className="h-4 w-4 animate-spin text-slate-400" />}
+          </div>
+          <button 
+            onClick={fetchSeries}
+            className="p-2 hover:bg-slate-100 rounded-lg text-slate-400 transition-colors"
+            title="Refresh"
+          >
+            <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`} />
+          </button>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm text-left">
-            <thead className="bg-slate-50 text-slate-500 text-xs uppercase font-semibold">
-              <tr>
-                <th className="px-6 py-4">Title</th>
-                <th className="px-6 py-4">Series</th>
-                <th className="px-6 py-4">Status</th>
-                <th className="px-6 py-4">Platform</th>
-                <th className="px-6 py-4 text-right">Date</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {/* Placeholder Empty State or Sample Row */}
-              <tr className="hover:bg-slate-50/50 transition-colors">
-                <td className="px-6 py-4 font-medium text-slate-900">10 Stoic Quotes for Ambition</td>
-                <td className="px-6 py-4 text-slate-600">Daily Stoic Motivation</td>
-                <td className="px-6 py-4">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2 py-1 text-xs font-medium text-emerald-700">
-                    <CheckCircle2 className="h-3 w-3" /> Published
-                  </span>
-                </td>
-                <td className="px-6 py-4 text-slate-600">TikTok, YouTube Shorts</td>
-                <td className="px-6 py-4 text-slate-500 text-right">Today, 9:00 AM</td>
-              </tr>
-              <tr className="hover:bg-slate-50/50 transition-colors">
-                <td className="px-6 py-4 font-medium text-slate-900">Secret AI Workflows 2026</td>
-                <td className="px-6 py-4 text-slate-600">Tech Insider</td>
-                <td className="px-6 py-4">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2 py-1 text-xs font-medium text-amber-700">
-                    <Clock className="h-3 w-3" /> Generating
-                  </span>
-                </td>
-                <td className="px-6 py-4 text-slate-600">Instagram Reels</td>
-                <td className="px-6 py-4 text-slate-500 text-right">In Progress</td>
-              </tr>
-              <tr className="hover:bg-slate-50/50 transition-colors">
-                <td className="px-6 py-4 font-medium text-slate-900">Top 5 Best Indie Games 2026</td>
-                <td className="px-6 py-4 text-slate-600">Gamer Hub Series</td>
-                <td className="px-6 py-4">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-100 px-2 py-1 text-xs font-medium text-rose-700">
-                    <AlertCircle className="h-3 w-3" /> Failed
-                  </span>
-                </td>
-                <td className="px-6 py-4 text-slate-600">YouTube Shorts</td>
-                <td className="px-6 py-4 text-slate-500 text-right">Yesterday</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+
+        {isLoading && series.length === 0 ? (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="h-80 bg-slate-50 border border-slate-100 rounded-2xl animate-pulse" />
+            ))}
+          </div>
+        ) : series.length > 0 ? (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {series.map((item) => (
+              <SeriesCard key={item.id} series={item} onUpdate={fetchSeries} />
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-col items-center justify-center p-12 bg-slate-50 rounded-3xl border border-dashed border-slate-200">
+            <div className="bg-white p-4 rounded-2xl shadow-sm mb-4">
+              <Video className="h-8 w-8 text-slate-300" />
+            </div>
+            <h3 className="text-lg font-bold text-slate-900 mb-1">No series yet</h3>
+            <p className="text-slate-500 text-center mb-6 max-w-xs">
+              Start by creating your first automated short-video series.
+            </p>
+            <Link 
+              href="/dashboard/create" 
+              className="inline-flex items-center gap-2 px-6 py-3 bg-white border border-slate-200 hover:border-indigo-200 hover:bg-indigo-50 text-slate-900 hover:text-indigo-600 rounded-xl font-bold transition-all shadow-sm"
+            >
+              <Plus className="h-5 w-5" />
+              Get Started
+            </Link>
+          </div>
+        )}
       </div>
 
+      {/* Recent Videos Section (Optional, kept at bottom) */}
+      {series.length > 0 && (
+        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden mt-4 opacity-70 grayscale hover:grayscale-0 hover:opacity-100 transition-all">
+          <div className="border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+            <h2 className="text-lg font-semibold text-slate-900">Recent Individual Videos</h2>
+            <Link href="/dashboard/series" className="text-sm font-medium text-indigo-600 hover:text-indigo-700">View All</Link>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-slate-50 text-slate-500 text-xs uppercase font-semibold">
+                <tr>
+                  <th className="px-6 py-4">Title</th>
+                  <th className="px-6 py-4 text-right">Date</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                <tr className="hover:bg-slate-50/50 transition-colors">
+                  <td className="px-6 py-4 font-medium text-slate-900">10 Stoic Quotes for Ambition</td>
+                  <td className="px-6 py-4 text-slate-500 text-right">Today, 9:00 AM</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
