@@ -10,7 +10,7 @@ interface VideoStyleStepProps {
   onValidation: (isValid: boolean) => void;
 }
 
-const VIDEO_STYLES = [
+export const VIDEO_STYLES = [
   {
     id: "cinematic",
     name: "Cinematic",
@@ -58,6 +58,18 @@ const VIDEO_STYLES = [
     name: "Vintage",
     image: "/video-style/vintage.png",
     description: "Classic 35mm film look with nostalgic grain and warm color tones."
+  },
+  {
+    id: "watercolor",
+    name: "Watercolor",
+    image: "/video-style/watercolor.png",
+    description: "Soft watercolor textures and hand-painted artistry for a dreamy look."
+  },
+  {
+    id: "comic-book",
+    name: "Comic Book",
+    image: "/video-style/comic-book.png",
+    description: "Bold outlines and vibrant halftone patterns for an action-packed style."
   }
 ];
 
@@ -170,30 +182,28 @@ export function VideoStyleStep({ data, onUpdate, onValidation }: VideoStyleStepP
         }
 
         .style-scroll-container {
-          overflow-x: auto;
-          padding-bottom: 1rem;
-          scrollbar-width: thin;
-          scrollbar-color: #cbd5e1 transparent;
+          padding-bottom: 2rem;
         }
 
         .style-scroll-container::-webkit-scrollbar {
-          height: 6px;
-        }
-
-        .style-scroll-container::-webkit-scrollbar-thumb {
-          background-color: #cbd5e1;
-          border-radius: 10px;
+          display: none;
         }
 
         .style-grid {
-          display: flex;
-          gap: 1.25rem;
-          width: max-content;
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+          gap: 1.5rem;
+          width: 100%;
+        }
+
+        @media (min-width: 1024px) {
+          .style-grid {
+            grid-template-columns: repeat(5, 1fr);
+          }
         }
 
         .style-card {
-          width: 200px; /* Base width */
-          flex-shrink: 0;
+          width: 100%;
           cursor: pointer;
           border-radius: 14px;
           border: 2px solid transparent;

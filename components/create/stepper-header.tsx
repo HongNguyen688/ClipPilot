@@ -4,8 +4,9 @@ import { Check } from "lucide-react";
 
 const STEPS = [
   { label: "Niche" },
-  { label: "Voice & Language" },
+  { label: "Language" },
   { label: "Video Style" },
+  { label: "Voice Selection" },
   { label: "Background Music" },
   { label: "Caption Style" },
   { label: "Series Details" },

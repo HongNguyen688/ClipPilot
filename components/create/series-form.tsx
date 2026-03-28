@@ -8,6 +8,7 @@ import { NicheStep } from "@/components/create/niche-step";
 import { LanguageStep } from "@/components/create/language-step";
 import { VideoStyleStep } from "@/components/create/video-style-step";
 import { BgMusicStep } from "@/components/create/bg-music-step";
+import { VoiceStep } from "@/components/create/voice-step";
 import { CaptionStep } from "@/components/create/caption-step";
 import { SeriesDetailsStep } from "@/components/create/series-details-step";
 import { Loader2 } from "lucide-react";
@@ -146,10 +147,10 @@ export function SeriesForm({ mode, initialData, seriesId }: SeriesFormProps) {
   };
 
   const handleNext = () => {
-    if (currentStep === 6) {
+    if (currentStep === 7) {
       handleSave();
     } else {
-      setCurrentStep((prev) => Math.min(prev + 1, 6));
+      setCurrentStep((prev) => Math.min(prev + 1, 7));
       // Re-validate based on current mode and step if needed
       if (mode === "create") setIsValid(false);
     }
@@ -203,20 +204,27 @@ export function SeriesForm({ mode, initialData, seriesId }: SeriesFormProps) {
             />
           )}
           {currentStep === 4 && (
+            <VoiceStep 
+              data={formData.language} 
+              onUpdate={(data) => updateFormData("language", data)} 
+              onValidation={setIsValid} 
+            />
+          )}
+          {currentStep === 5 && (
             <BgMusicStep 
               data={formData.backgroundMusic} 
               onUpdate={(data) => updateFormData("backgroundMusic", data)} 
               onValidation={setIsValid} 
             />
           )}
-          {currentStep === 5 && (
+          {currentStep === 6 && (
             <CaptionStep 
               data={formData.captionStyle} 
               onUpdate={(data) => updateFormData("captionStyle", data)} 
               onValidation={setIsValid} 
             />
           )}
-          {currentStep === 6 && (
+          {currentStep === 7 && (
             <SeriesDetailsStep 
               data={formData.seriesDetails} 
               onUpdate={(data) => updateFormData("seriesDetails", data)} 
@@ -242,7 +250,7 @@ export function SeriesForm({ mode, initialData, seriesId }: SeriesFormProps) {
           >
             {isSubmitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />
-            ) : currentStep === 6 ? (
+            ) : currentStep === 7 ? (
               mode === "create" ? "Schedule" : "Save Changes"
             ) : (
               "Continue →"

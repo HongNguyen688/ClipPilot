@@ -19,7 +19,7 @@ const mainRoutes = [
   {
     label: "Series",
     icon: Film,
-    href: "/dashboard/series",
+    href: "/dashboard",
   },
   {
     label: "Videos",
@@ -74,8 +74,9 @@ export function Sidebar() {
       <nav className="sidebar-nav">
         <p className="sidebar-nav-label">Menu</p>
         {mainRoutes.map((route) => {
-          const isActive =
-            pathname === route.href || pathname.startsWith(route.href + "/");
+          const isActive = route.href === "/dashboard" 
+            ? pathname === "/dashboard" 
+            : pathname === route.href || pathname.startsWith(route.href + "/");
           return (
             <Link
               key={route.href}

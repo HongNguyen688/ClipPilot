@@ -24,14 +24,14 @@ export const Language = [
     language: "Hindi",
     countryCode: "IN",
     countryFlag: "🇮🇳",
-    modelName: "mialap",
+    modelName: "fonada",
     modelLangCode: "hi-IN"
   },
   {
     language: "Vietnamese",
     countryCode: "VN",
     countryFlag: "🇻🇳",
-    modelName: "mialap",
+    modelName: "fptai",
     modelLangCode: "vi-VN"
   },
   {
@@ -140,50 +140,70 @@ export const DeepgramVoices = [
   }
 ];
 
-export const MialapVoice = [
+export const FonadalabVoice = [
   // Hindi
   {
-    model: "mialap",
+    model: "fonada",
     modelName: "Chaitra",
-    preview: "mialap-Chaitra.mp3",
+    preview: "fonadalab-Chaitra.mp3",
     gender: "female",
     language: "hi-IN"
   },
   {
-    model: "mialap",
+    model: "fonada",
     modelName: "Meghra",
-    preview: "mialap-Meghra.mp3",
+    preview: "fonadalab-Meghra.mp3",
     gender: "female",
     language: "hi-IN"
   },
   {
-    model: "mialap",
+    model: "fonada",
     modelName: "Nirvani",
-    preview: "mialap-Nirvani.mp3",
+    preview: "fonadalab-Nirvani.mp3",
     gender: "female",
     language: "hi-IN"
   },
   {
-    model: "mialap",
+    model: "fonada",
     modelName: "Vaanee",
-    preview: "mialap-Vaanee.mp3",
+    preview: "fonadalab-Vaanee.mp3",
     gender: "female",
     language: "hi-IN"
-  },
-  // Vietnamese
+  }
+];
+
+export const FptAiVoices = [
   {
-    model: "mialap",
-    modelName: "Thanh Xuan",
-    preview: "mialap-thanh-xuan.mp3",
+    model: "fptai",
+    modelName: "Ban Mai",
+    preview: "fptai-ban-mai.mp3",
     gender: "female",
-    language: "vi-VN"
+    language: "vi-VN",
+    value: "banmai"
   },
   {
-    model: "mialap",
-    modelName: "Anh Tuan",
-    preview: "mialap-anh-tuan.mp3",
+    model: "fptai",
+    modelName: "Le Minh",
+    preview: "fptai-le-minh.mp3",
     gender: "male",
-    language: "vi-VN"
+    language: "vi-VN",
+    value: "leminh"
+  },
+  {
+    model: "fptai",
+    modelName: "Thuong Chi",
+    preview: "fptai-thuong-chi.mp3",
+    gender: "female",
+    language: "vi-VN",
+    value: "thuongchi"
+  },
+  {
+    model: "fptai",
+    modelName: "Minh Quang",
+    preview: "fptai-minh-quang.mp3",
+    gender: "male",
+    language: "vi-VN",
+    value: "minhquang"
   }
 ];
 

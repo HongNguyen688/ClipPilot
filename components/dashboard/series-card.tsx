@@ -2,34 +2,16 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  MoreVertical,
-  Edit2,
-  Pause,
-  Play,
-  Trash2,
-  Video,
-  Clock,
-  Calendar,
-  ExternalLink,
-  Zap,
-  MoreHorizontal
-} from "lucide-react";
+import { MoreVertical, Play, Pause, Trash2, Edit2, Video, ExternalLink, Calendar, Clock, Film, MoreHorizontal, Loader2, Zap } from "lucide-react";
+
 import { format } from "date-fns";
 import { toast } from "sonner";
 
 import Image from "next/image";
+import { VIDEO_STYLES } from "@/components/create/video-style-step";
 
-const VIDEO_STYLES = [
-  { id: "cinematic", image: "/video-style/cinematic.png" },
-  { id: "urban", image: "/video-style/urban.png" },
-  { id: "nature", image: "/video-style/nature.png" },
-  { id: "minimalist", image: "/video-style/minimalist.png" },
-  { id: "anime", image: "/video-style/anime.png" },
-  { id: "3d-render", image: "/video-style/3d-render.png" },
-  { id: "cyberpunk", image: "/video-style/cyberpunk.png" },
-  { id: "vintage", image: "/video-style/vintage.png" }
-];
+// Styles are imported from VideoStyleStep
+
 
 interface SeriesCardProps {
   series: {
@@ -96,9 +78,27 @@ export function SeriesCard({ series, onUpdate }: SeriesCardProps) {
     }
   };
 
-  const handleTriggerGeneration = () => {
-    toast.info("Manual generation triggered! (Mock)");
+  const handleTriggerGeneration = async () => {
+    setIsUpdating(true);
+    try {
+      const response = await fetch("/api/inngest/trigger", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ seriesId: series.id }),
+      });
+
+      if (!response.ok) throw new Error("Failed to trigger generation");
+
+      toast.success("Generation triggered successfully!");
+      router.push("/dashboard/videos");
+    } catch (error) {
+      console.error("[TRIGGER_ERROR]", error);
+      toast.error("Failed to start generation");
+    } finally {
+      setIsUpdating(false);
+    }
   };
+
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -225,7 +225,10 @@ export function SeriesCard({ series, onUpdate }: SeriesCardProps) {
 
         {/* Actions Footer - Pushed to bottom */}
         <div className="flex flex-col gap-2 mt-auto pt-4 border-t border-slate-100">
-          <button className="w-full flex items-center justify-between px-3 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-medium text-slate-700 transition-colors group">
+          <button 
+            onClick={() => router.push("/dashboard/videos")}
+            className="w-full flex items-center justify-between px-3 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-medium text-slate-700 transition-colors group"
+          >
             <span className="flex items-center gap-2">
               <Video className="h-4 w-4 text-slate-500" />
               View Generated Videos
@@ -235,11 +238,17 @@ export function SeriesCard({ series, onUpdate }: SeriesCardProps) {
 
           <button
             onClick={handleTriggerGeneration}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-indigo-600 hover:bg-indigo-700 rounded-xl text-xs font-bold text-white transition-all shadow-sm hover:shadow-indigo-200 active:scale-[0.98]"
+            disabled={isUpdating}
+            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-indigo-600 hover:bg-indigo-700 rounded-xl text-xs font-bold text-white transition-all shadow-sm hover:shadow-indigo-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <Zap className="h-4 w-4" />
-            Generate Video Now
+            {isUpdating ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Zap className="h-4 w-4" />
+            )}
+            {isUpdating ? "Triggering..." : "Generate Video Now"}
           </button>
+
         </div>
       </div>
     </div>
